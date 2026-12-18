@@ -1,0 +1,5 @@
+encoder,neighbour_signal,log_MAE_text,log_MAE_v2
+bge-small-en-v1.5,0.0899,0.2905,0.2833
+bioclinical-modernbert-base-embeddings,0.0711,0.2876,0.2828
+GTE-ModernBERT-Biomedical-Embedding-Base-v1,0.0817,0.2909,0.2861
+specter3-base,0.0885,0.2882,0.2842

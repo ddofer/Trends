@@ -1,0 +1,30 @@
+[project]
+name = "scitrends"
+version = "3.0.0"
+description = "Forecasting scientific research trends"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "chronos-forecasting>=3",
+  "tabm>=0.0.3",
+  "catboost>=1.2.10",
+  "sentence-transformers>=6",
+  "statsforecast>=2",
+  "scikit-learn",
+  "polars>=1.36",
+  "pyarrow",
+  "huggingface_hub",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["archive", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
