@@ -1,0 +1,8 @@
+numpy
+polars
+plotly
+requests
+safetensors
+spaces
+tabm==0.0.3
+torch>=2.8,<2.14
