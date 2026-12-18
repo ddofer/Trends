@@ -28,6 +28,23 @@ Ten years ahead the error is 12% lower (11 to 14) and the direction is right 64%
 
 The 80% ranges are too narrow. They contained the outcome 75% of the time at five years and 70% at ten. The test years include COVID-19.
 
+### In original units
+
+Popularity in papers per 100,000, start years 2015–2018. Each cell shows SciTrends v3 / lag-1. Lag-1 repeats the last known year, the same as "no change".
+
+| Topics | Years ahead | MAE | R² | MAPE | Median % error |
+|---|---|---|---|---|---|
+| All | 1 | **0.52** / 0.59 | 0.998 / 0.998 | **17%** / 19% | **11%** / 12% |
+| All | 5 | **1.64** / 1.98 | **0.944** / 0.927 | **33%** / 38% | **20%** / 23% |
+| All | 10 | **3.02** / 3.45 | **0.901** / 0.860 | **60%** / 77% | **31%** / 35% |
+| Paper's 125 | 1 | **2.8** / 3.6 | **0.983** / 0.971 | **9%** / 11% | **6%** / 8% |
+| Paper's 125 | 5 | **13.9** / 17.6 | **0.746** / 0.606 | **21%** / 26% | **15%** / 18% |
+| Paper's 125 | 10 | **30.4** / 33.0 | **0.310** / 0.252 | **32%** / 42% | **26%** / 32% |
+
+As paper counts, the average error five years ahead is 111 papers a year, against 133 for lag-1, when shares are multiplied by each year's actual number of papers.
+
+R² is high for every model because large topics stay large, so MAE and percentage error say more. Very small topics inflate MAPE. The ten-year rows rest on start year 2015 alone, with 111 of the paper's topics. From 2019–2020, five years ahead, R² is 0.932 against 0.926 for lag-1, while the model using past popularity only reaches 0.960.
+
 All horizons, groups and models are in [results/test_scores.csv](results/test_scores.csv) and [results/test_gains.csv](results/test_gains.csv).
 
 ## Method

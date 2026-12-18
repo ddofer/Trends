@@ -46,6 +46,8 @@ def metrics(d):
         "MedAE": median_absolute_error(share, pred),
         "RMSE": root_mean_squared_error(share, pred),
         "R2": r2_score(share, pred),
+        "MAPE": 100 * np.mean(np.abs(pred / share - 1)),
+        "MedAPE": 100 * np.median(np.abs(pred / share - 1)),
         "log_MAE": np.abs(change - forecast).mean(),
         "growth_R2": r2_score(change, forecast),
         "direction": np.mean((forecast > 0) == (change > 0)),
