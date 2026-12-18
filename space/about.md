@@ -2,7 +2,7 @@ SciTrends forecasts the popularity of {topics} research topics, and can count an
 
 **What the numbers mean.** Popularity is how many of every 100,000 English papers published that year name the topic in their title. Dotted lines are forecasts. The shaded band is the likely range.
 
-**How accurate it is.** Tested on past years it had not seen, forecasts five years ahead had a 17% lower error than assuming nothing changes, and were right about rise or fall 64% of the time. The real value fell inside the likely range about 75% of the time at five years and 70% at ten, so expect some surprises.
+**How accurate it is.** Tested on past years it had not seen, forecasts five years ahead had a 17% lower error than assuming nothing changes, and were right about rise or fall 64% of the time. The real value fell inside the likely range about 75% of the time at five years and 70% at ten.
 
 **What the forecast uses.** For listed topics: past popularity, the popularity of the field and of similar topics, grants and their amounts, patents, citations, reviews, preprints and who writes the papers. For other topics: past popularity alone, counted in [OpenAlex](https://openalex.org) when you ask.
 
@@ -32,4 +32,4 @@ SciTrends forecasts the popularity of {topics} research topics, and can count an
 
 The paper describes the first version. This site uses a newer model and more data.
 
-Code: [ddofer/Trends](https://github.com/ddofer/Trends/tree/v2). Data: OpenAlex through the [Science Data Lake](https://huggingface.co/datasets/J0nasW/science-datalake), and [Reliance on Science](https://relianceonscience.org) patent citations. Non-commercial use, CC BY-NC-SA 4.0.
+Models and forecasts to download: [GrimSqueaker/SciTrends](https://huggingface.co/GrimSqueaker/SciTrends). Code: [ddofer/Trends](https://github.com/ddofer/Trends/tree/v2). Data: OpenAlex through the [Science Data Lake](https://huggingface.co/datasets/J0nasW/science-datalake), and [Reliance on Science](https://relianceonscience.org) patent citations. Non-commercial use, CC BY-NC-SA 4.0.

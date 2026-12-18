@@ -4,6 +4,8 @@ SciTrends forecasts how popular a research topic will be in each of the next ten
 
 It covers 70,658 topics across all sciences, up from 125 in PubMed, and can also forecast any other topic from its yearly counts.
 
+Try it in the [demo](https://huggingface.co/spaces/GrimSqueaker/SciTrends), or download the [models and forecasts](https://huggingface.co/GrimSqueaker/SciTrends) from Hugging Face.
+
 ## Accuracy
 
 Each model saw data only up to its start year and forecast the years after it. The test years were not used to choose the model.
@@ -18,11 +20,13 @@ Five years ahead, about 72,000 topics per start year:
 
 Error is the mean absolute error in papers per 100,000. The last column is for start years 2015–2018. The model using past popularity only is the one behind topics you type into the demo; from 2019–2020 it matched the full model on this error, but was 2.8% worse on a log scale.
 
-- **Against "no change"** the error is 17% lower from 2015–2018 (95% interval 15 to 18, resampling topics) and 16% lower from 2019–2020 (14 to 18). On a log scale, where small topics count as much as large ones, it is 11% and 10% lower.
-- **Ten years ahead** it is 12% lower (11 to 14), and the direction is right 64% of the time. Only start year 2015 can be checked that far.
-- **On topics it never trained on** it is 15% lower (12 to 18).
-- **By area**, from 2015–2018, it is 23% lower in life sciences, 20% in health sciences, 18% in physical sciences and 12% in social sciences.
-- **The 80% ranges are too narrow.** They contained the outcome 75% of the time at five years and 70% at ten. The test years include COVID-19.
+Against assuming no change, the five-year error is 17% lower from 2015–2018 (95% interval 15 to 18, resampling topics) and 16% lower from 2019–2020 (14 to 18). On a log scale, where small topics count as much as large ones, the gains are 11% and 10%. On topics the model never trained on, the error is 15% lower (12 to 18).
+
+Life sciences gain most from 2015–2018 (23% lower error), then health sciences (20%), physical sciences (18%) and social sciences (12%).
+
+Ten years ahead the error is 12% lower (11 to 14) and the direction is right 64% of the time, but only start year 2015 can be checked that far.
+
+The 80% ranges are too narrow. They contained the outcome 75% of the time at five years and 70% at ten. The test years include COVID-19.
 
 All horizons, groups and models are in [results/test_scores.csv](results/test_scores.csv) and [results/test_gains.csv](results/test_gains.csv).
 
@@ -60,7 +64,7 @@ On the tuning years, leaving one group out of a smaller 8-member network raised 
 
 Repeat runs of a 16-member network differed by 0.5%, and smaller ones vary more, so treat differences under 1% as uncertain. In the full network, leaving out the last two groups made the forecasts 0.4% worse, and leaving out the last two plus patents and team size 0.1% worse. These signals add little, and are kept because they do no harm.
 
-Things that did not help on the tuning years: pretrained time-series models (Chronos-2 and Chronos-3), even fine-tuned on these topics; larger or biomedical text encoders in place of `bge-small-en-v1.5`; averaging several runs; fewer training passes. Networks of 16 or 8 members train two to four times faster, but are about 1% and 2% less accurate.
+These did not help on the tuning years: pretrained time-series models (Chronos-2 and Chronos-3), even fine-tuned on these topics; larger or biomedical text encoders in place of `bge-small-en-v1.5`; averaging several runs; fewer training passes. Networks of 16 or 8 members train two to four times faster, but are about 1% and 2% less accurate.
 
 ## Use it
 

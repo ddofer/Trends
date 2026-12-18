@@ -10,7 +10,7 @@ datasets: [J0nasW/science-datalake]
 
 SciTrends forecasts how popular a research topic will be in each of the next ten years. Popularity is the topic's share of that year's papers, per 100,000. The final models are trained on data through 2025 and forecast 2026 to 2035 for 70,658 topics across all sciences.
 
-Code, data and the full evaluation are in [ddofer/Trends](https://github.com/ddofer/Trends/tree/v2). The method builds on [What's next? Forecasting scientific research trends](https://doi.org/10.1016/j.heliyon.2023.e23781) (Heliyon, 2024).
+Try it in the [demo](https://huggingface.co/spaces/GrimSqueaker/SciTrends). Code, data and the full evaluation are in [ddofer/Trends](https://github.com/ddofer/Trends/tree/v2). The method builds on [What's next? Forecasting scientific research trends](https://doi.org/10.1016/j.heliyon.2023.e23781) (Heliyon, 2024).
 
 ## Accuracy
 
@@ -26,11 +26,13 @@ Five years ahead, about 72,000 topics per start year:
 
 Error is the mean absolute error in papers per 100,000. The last column is for start years 2015–2018. The model using past popularity only is the one behind topics you type into the demo; from 2019–2020 it matched the full model on this error, but was 2.8% worse on a log scale.
 
-- **Against "no change"** the error is 17% lower from 2015–2018 (95% interval 15 to 18, resampling topics) and 16% lower from 2019–2020 (14 to 18). On a log scale, where small topics count as much as large ones, it is 11% and 10% lower.
-- **Ten years ahead** it is 12% lower (11 to 14), and the direction is right 64% of the time. Only start year 2015 can be checked that far.
-- **On topics it never trained on** it is 15% lower (12 to 18).
-- **By area**, from 2015–2018, it is 23% lower in life sciences, 20% in health sciences, 18% in physical sciences and 12% in social sciences.
-- **The 80% ranges are too narrow.** They contained the outcome 75% of the time at five years and 70% at ten. The test years include COVID-19.
+Against assuming no change, the five-year error is 17% lower from 2015–2018 (95% interval 15 to 18, resampling topics) and 16% lower from 2019–2020 (14 to 18). On a log scale, where small topics count as much as large ones, the gains are 11% and 10%. On topics the model never trained on, the error is 15% lower (12 to 18).
+
+Life sciences gain most from 2015–2018 (23% lower error), then health sciences (20%), physical sciences (18%) and social sciences (12%).
+
+Ten years ahead the error is 12% lower (11 to 14) and the direction is right 64% of the time, but only start year 2015 can be checked that far.
+
+The 80% ranges are too narrow. They contained the outcome 75% of the time at five years and 70% at ten. The test years include COVID-19.
 
 ## Files
 
