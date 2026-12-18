@@ -32,4 +32,4 @@ SciTrends forecasts the popularity of {topics} research topics, and can count an
 
 The paper describes the first version. This site uses a newer model and more data.
 
-Models and forecasts to download: [GrimSqueaker/SciTrends](https://huggingface.co/GrimSqueaker/SciTrends). Code: [ddofer/Trends](https://github.com/ddofer/Trends/tree/v2). Data: OpenAlex through the [Science Data Lake](https://huggingface.co/datasets/J0nasW/science-datalake), and [Reliance on Science](https://relianceonscience.org) patent citations. Non-commercial use, CC BY-NC-SA 4.0.
+Models and forecasts to download: [GrimSqueaker/SciTrends](https://huggingface.co/GrimSqueaker/SciTrends). Code: [ddofer/Trends](https://github.com/ddofer/Trends). Data: OpenAlex through the [Science Data Lake](https://huggingface.co/datasets/J0nasW/science-datalake), and [Reliance on Science](https://relianceonscience.org) patent citations. Non-commercial use, CC BY-NC-SA 4.0.

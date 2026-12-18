@@ -13,7 +13,7 @@ short_description: Forecast how popular research topics will be
 ---
 
 Past and forecast popularity of research topics across all sciences. Method, accuracy and data:
-[ddofer/Trends](https://github.com/ddofer/Trends/tree/v2).
+[ddofer/Trends](https://github.com/ddofer/Trends).
 
 Topics that are not in the prepared list are counted live in [OpenAlex](https://openalex.org), which allows about 100
 such lookups a day without a key. To allow more, add a free OpenAlex key as the Space secret `OPENALEX_API_KEY`.

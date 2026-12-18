@@ -10,7 +10,7 @@ datasets: [J0nasW/science-datalake]
 
 SciTrends forecasts how popular a research topic will be in each of the next ten years. Popularity is the topic's share of that year's papers, per 100,000. The final models are trained on data through 2025 and forecast 2026 to 2035 for 70,658 topics across all sciences.
 
-Try it in the [demo](https://huggingface.co/spaces/GrimSqueaker/SciTrends). Code, data and the full evaluation are in [ddofer/Trends](https://github.com/ddofer/Trends/tree/v2). The method builds on [What's next? Forecasting scientific research trends](https://doi.org/10.1016/j.heliyon.2023.e23781) (Heliyon, 2024).
+Try it in the [demo](https://huggingface.co/spaces/GrimSqueaker/SciTrends). Code, data and the full evaluation are in [ddofer/Trends](https://github.com/ddofer/Trends). The method builds on [What's next? Forecasting scientific research trends](https://doi.org/10.1016/j.heliyon.2023.e23781) (Heliyon, 2024).
 
 ## Accuracy
 
