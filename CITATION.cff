@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use SciTrends, please cite the paper.
+title: SciTrends
+authors: &authors
+  - {family-names: Ofer, given-names: Dan}
+  - {family-names: Kaufman, given-names: Hadasah}
+  - {family-names: Linial, given-names: Michal}
+repository-code: https://github.com/ddofer/Trends
+preferred-citation:
+  type: article
+  title: "What's next? Forecasting scientific research trends"
+  authors: *authors
+  journal: Heliyon
+  publisher: {name: Cell Press}
+  volume: 10
+  issue: 1
+  start: e23781
+  year: 2024
+  doi: 10.1016/j.heliyon.2023.e23781

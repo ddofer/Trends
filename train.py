@@ -1,8 +1,8 @@
 """Final model: score it on the test origins, then forecast every topic ten years ahead.
 
-    python train.py test        # final and reference models on origins 2015-2020
+    python train.py test        # the models and "no change" on origins 2015-2020
     python train.py report      # tables from the saved test forecasts
-    python train.py forecast    # data/forecasts.parquet, from the last complete year
+    python train.py forecast    # models/ and data/forecasts.parquet, from the last complete year
 """
 import sys
 from pathlib import Path
@@ -15,9 +15,9 @@ from evaluate import NEW_ORIGINS, TEST_ORIGINS, backtest, holdout_mask, improvem
 from features import DATA, HORIZON, LAST, eligible, load_panel
 
 OUT = Path(__file__).parent / "results"
+MODELS = Path(__file__).parent / "models"
 NAME = "SciTrends v3"
-V2_SETS = [("grant", "parentgrant"), tuple(s for s in M.SERIES_SOURCES if s != "pubmed")]
-SOURCES = (*V2_SETS[1], *M.NEW_SOURCES)
+SOURCES = (*(s for s in M.SERIES_SOURCES if s != "pubmed"), *M.NEW_SOURCES)
 
 
 def scitrends(panel, origin, idx, active, train_idx, cache=None):
@@ -28,9 +28,12 @@ def scitrends(panel, origin, idx, active, train_idx, cache=None):
     return network(panel, origin, idx, active, train_idx, sources=SOURCES, train_active=smaller, cache=cache)
 
 
-def version2(panel, origin, idx, **kwargs):
-    """The previous model: the average of two CatBoost sets, one model per year ahead."""
-    return np.mean([M.boosting(panel, origin, idx, sources=s, centre=True, **kwargs) for s in V2_SETS], axis=0)
+def own_history(panel, origin, idx, active, train_idx, cache=None):
+    """The same network without any other signal, for topics that are not in the list."""
+    from net import network
+
+    smaller = {y: eligible(panel, y, mean_papers=3) for y in active}
+    return network(panel, origin, idx, active, train_idx, train_active=smaller, cache=cache)
 
 
 def test():
@@ -45,8 +48,7 @@ def test():
 
     save("No change", M.no_change)
     save(NAME, scitrends, **common)
-    save("SciTrends v2", version2, horizons=[1, 3, 5], **common)
-    save("Chronos-3", M.chronos, pipe=M.load_chronos("amazon/chronos-3-base"))
+    save("Own history only", own_history, **common)
 
 
 def report():
@@ -84,19 +86,35 @@ def report():
 
 
 def forecast():
-    """Train on every topic and all outcomes to date, then forecast from the last complete year."""
+    """Train on every topic and all outcomes to date, save the models, and forecast from the last complete year."""
+    from net import train
+
     panel = load_panel()
     active = {y: eligible(panel, y) for y in range(1985, LAST + 1)}
+    smaller = {y: eligible(panel, y, mean_papers=3) for y in active}
+    everyone = np.ones(len(panel.items), bool)
+    common = {"train_active": smaller, "cache": {}}
+    model = train(panel, LAST, active, everyone, sources=SOURCES, **common)
+    model.save(MODELS / "listed", trained_until=LAST, forecasts_from=LAST)
+    # Topics typed into the demo have only their own history, counted live up to the year before.
+    train(panel, LAST, active, everyone, start=LAST - 1, **common).save(
+        MODELS / "any_topic", trained_until=LAST, forecasts_from=LAST - 1)
+
     idx = np.flatnonzero(active[LAST])
-    p = scitrends(panel, LAST, idx, active, np.ones(len(panel.items), bool))
+    t = panel.col(LAST)
+    p = np.exp(model.predict(common["cache"][LAST][idx], panel.y[idx, t]))
     items = panel.items[idx].select("kind", "key", "name", "topic", "subfield", "field", "domain")
-    now = {"share_now": np.exp(panel.y[idx, panel.col(LAST)]), "papers_now": panel.papers[idx, panel.col(LAST)]}
+    now = {"share_now": np.exp(panel.y[idx, t]), "papers_now": panel.papers[idx, t]}
     frames = [
-        items.with_columns(year=pl.lit(LAST + h), low=np.exp(p[:, h - 1, 0]), share=np.exp(p[:, h - 1, 1]),
-                           high=np.exp(p[:, h - 1, 2]), **now)
+        items.with_columns(year=pl.lit(LAST + h), low=p[:, h - 1, 0], share=p[:, h - 1, 1], high=p[:, h - 1, 2], **now)
         for h in range(1, HORIZON + 1)
     ]
-    pl.concat(frames).write_parquet(DATA / "forecasts.parquet", compression="zstd")
+    small = pl.col(pl.Float64).round_sig_figs(4).cast(pl.Float32)
+    pl.concat(frames).with_columns(small).write_parquet(DATA / "forecasts.parquet", compression="zstd")
+    past = np.where(panel.papers[idx] > 0, np.exp(panel.y[idx]), 0)
+    items.select("kind", "key", "name").with_columns(share=pl.Series(past).arr.to_list()).with_columns(
+        pl.col("share").list.eval(pl.element().round_sig_figs(4).cast(pl.Float32))
+    ).write_parquet(DATA / "history.parquet", compression="zstd")
     print(f"forecast {len(idx):,} topics for {LAST + 1}-{LAST + HORIZON}")
 
 

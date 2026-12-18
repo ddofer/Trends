@@ -85,8 +85,6 @@ def configs(stage, panel, active, train_idx):
         yield "TabM, v2 signals", network, joint | dict(sources=V2)
         yield "TabM, all signals", network, joint | dict(sources=full)
         yield "TabM, all signals + more text", network, joint | dict(sources=(*full, "textmore"))
-        yield "Chronos-3 mini fine-tuned + TabM, all signals", network, joint | dict(
-            sources=full, encoder="amazon/chronos-3-mini", epochs=3, batch=1024, lr=1e-3)
     if stage == "groups":  # leave one group of signals out at a time
         from net import network
 

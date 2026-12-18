@@ -197,19 +197,28 @@ def test_partner_growth_ignores_later_years(tmp_path):
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
-@pytest.mark.parametrize("encoder", [None, "amazon/chronos-3-mini"])
-def test_network_trains_and_predicts_without_the_future(panels, encoder):
+def test_network_trains_and_predicts_without_the_future(panels):
     panel, changed = panels
     active = {y: np.ones(len(panel.items), bool) for y in range(1980, 2025)}
     idx = np.arange(40)
     a, b = (
-        net.network(p, ORIGIN, idx, active, np.ones(len(p.items), bool), sources=("grant", "text"), encoder=encoder,
-                    epochs=1, batch=512)
+        net.network(p, ORIGIN, idx, active, np.ones(len(p.items), bool), sources=("grant", "text"), epochs=1,
+                    batch=512)
         for p in (panel, changed)
     )
     assert a.shape == (40, features.HORIZON, 3)
     assert (np.diff(a, axis=2) >= 0).all()  # low, middle, high in order
     assert np.allclose(a, b, atol=0.02)  # GPU arithmetic is not exactly repeatable
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+def test_saved_network_forecasts_the_same_on_a_cpu(panels, tmp_path):
+    panel, _ = panels
+    everyone = {y: np.ones(len(panel.items), bool) for y in range(1980, 2025)}
+    model = net.train(panel, ORIGIN, everyone, everyone[ORIGIN], epochs=1, batch=512, members=4)
+    model.save(tmp_path)
+    x, last = features.make_features(panel, ORIGIN), panel.y[:, panel.col(ORIGIN)]
+    assert np.allclose(model.predict(x, last), net.Forecaster.load(tmp_path).predict(x, last), atol=0.02)
 
 
 def test_grant_money_is_in_dollars_and_capped(tmp_path, monkeypatch):

@@ -1,4 +1,4 @@
-"""Turn yearly counts into a dense topic-by-year panel and leak-free features for any forecast origin.
+"""Turn yearly counts into a dense topic-by-year panel and features for any forecast origin.
 
 Every feature at origin year T uses only columns up to T, so slicing the panel at T is the whole safeguard.
 """

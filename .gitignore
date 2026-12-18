@@ -7,7 +7,7 @@ models/
 catboost_info/
 AutogluonModels/
 results/*.parquet
-results/chronos*/
+results/*/
 _whole/
 results/*.txt
 results/*.npz
@@ -16,3 +16,4 @@ data/text_*.npz
 data/narrow/
 data/wide/
 data/wide_*
+dist/
